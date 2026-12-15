@@ -1,5 +1,63 @@
 class Solution {
     public void setZeroes(int[][] matrix) {
+        int col = 1;
+        int r = matrix.length;
+        int c = matrix[0].length;
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                if (j == 0 && matrix[i][j] == 0) {
+                    col = 0;
+                    continue;
+                }
+                if (matrix[i][j] == 0) {
+                    matrix[i][0] = 0;
+                    matrix[0][j] = 0;
+                }
+            }
+        }
+        /**
+        //print
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println(" ");
+        } */
+        //row =1,2..n col =0
+        for (int i = 1; i < r; i++) {
+
+            if (matrix[i][0] == 0) {
+                for (int j = 0; j < c; j++) {
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+        //row =0 col =1,2,3
+        for (int j = 1; j < c; j++) {
+
+            if (matrix[0][j] == 0) {
+                for (int i = 0; i < r; i++) {
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+        //update row 0
+        if (matrix[0][0] == 0) {
+            for (int j = 1; j < c; j++) {
+                matrix[0][j] = 0;
+            }
+        }
+        //update col 0
+        if (col == 0) {
+            for (int i = 0; i < r; i++) {
+                matrix[i][0] = 0;
+            }
+        }
+
+    }=====
+
+class Solution {
+    public void setZeroes(int[][] matrix) {
         int m = matrix.length;
         int n = matrix[0].length;
         int cell = 1;
