@@ -1,3 +1,65 @@
+class Solution {
+    int[][] directions = { { -1, 0 }, { 0, 1 }, { 1, 0 }, { 0, -1 } };
+    public boolean exist(char[][] board, String word) {
+        int r = board.length;
+        int c = board[0].length;
+        //optimization
+        // Count board characters
+        int[] freq = new int[128];
+        for (char[] chars : board) {
+            for (char ch : chars) {
+                freq[ch]++;
+            }
+        }
+
+        // Check whether the board has enough characters
+        for (char ch : word.toCharArray()) {
+            freq[ch]--;
+            if (freq[ch] < 0) {
+                return false;
+            }
+        }
+         // Start from the rarer endpoint
+        if (freq[word.charAt(0)] > freq[word.charAt(word.length() - 1)]) {
+            word = new StringBuilder(word).reverse().toString();
+        }
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                if(board[i][j]==word.charAt(0)){
+                    if(dfs(board,  word, 0, i, j))
+                        return true;
+                }
+            }
+        }
+        return false;
+    }
+    public boolean dfs(char[][] board, String word, int idx, int row, int col) {
+        //base
+        if(idx==word.length()){
+            return true;
+        }
+        if(row<0 || row>=board.length || col<0 || col>=board[0].length|| board[row][col] == '#'){
+            return false;
+        }
+        System.out.print(board[row][col] + " " + row + " " +col);
+        if(board[row][col]==word.charAt(idx)){
+            board[row][col] = '#';
+            System.out.print(board[row][col] + " " + row + " " +col);
+            //check 4 directions
+            for(int[] dir: directions){
+                int nr = row+ dir[0];
+                int nc = col +dir[1];
+                if(dfs(board,  word, idx+1, nr, nc))
+                    return true;
+                
+            }
+            board[row][col] = word.charAt(idx);
+        }
+        return false;
+    }
+}
+======================================================================================================================
+
 //TC- O(M × N × 3^L) - M × N starting positions and 3 choices for each dfs call
 //SC - O(L)
 class Solution {
